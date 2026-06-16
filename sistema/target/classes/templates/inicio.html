@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - SaludMza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+</head>
+<body class="bg-blue-50 text-slate-800 font-sans min-h-screen pb-20">
+
+    <header class="w-full bg-blue-700 text-white rounded-b-3xl shadow-md px-6 pt-8 pb-10 mb-[-30px] relative z-10">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-blue-200 text-sm mb-1">¡Hola de nuevo!</p>
+                <h1 class="text-2xl font-bold" th:text="${#strings.arraySplit(nombre_usuario, ' ')[0]}">Usuario</h1>
+            </div>
+            <a href="/misdatos" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl mx-auto px-4 relative z-20 flex flex-col gap-6">
+
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+            <div class="flex items-center gap-2 mb-4 text-blue-700">
+                <span class="material-symbols-outlined">calendar_clock</span>
+                <h2 class="font-bold text-lg">Tu Próximo Turno</h2>
+            </div>
+            <div class="text-center py-4">
+                <p class="text-gray-500 text-sm mb-4">Tus turnos se mostrarán aquí una vez que migremos la agenda.</p>
+                <a href="/turnos" class="inline-block border border-blue-600 text-blue-600 font-medium px-6 py-2 rounded-full hover:bg-blue-50 transition-colors text-sm">
+                    Buscar un Turno
+                </a>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-2 gap-4">
+            <a href="/resultados" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:border-blue-300 transition-colors">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-2">
+                    <span class="material-symbols-outlined">clinical_notes</span>
+                </div>
+                <span class="text-sm font-bold text-gray-700">Resultados</span>
+            </a>
+
+            <a href="/farmacia" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:border-blue-300 transition-colors">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-2">
+                    <span class="material-symbols-outlined">vaccines</span>
+                </div>
+                <span class="text-sm font-bold text-gray-700">Farmacia</span>
+            </a>
+        </section>
+        
+        <a href="/logout" class="w-full bg-red-50 text-red-600 text-center py-3 rounded-xl font-bold mt-4 hover:bg-red-100 transition-colors block">
+            Cerrar Sesión
+        </a>
+
+    </main>
+</body>
+</html>
